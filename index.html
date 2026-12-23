@@ -1,298 +1,39 @@
-<!DOCTYPE html>
-<html lang="gu">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b18">
-<meta name="description" content="Dhruv M Ultimate Challenge — a fun password-protected quiz game.">
-<title>Dhruv M — Ultimate Challenge</title>
+<!doctype html>
+<html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080817"><meta name="description" content="DHRUV M Ultimate Challenge — quiz, VIP challenge and 3D tank battle"><title>DHRUV M — THE ULTIMATE CHALLENGE</title>
 <style>
-:root{--bg:#080b18;--panel:#11182b;--panel2:#171f38;--line:#2b3760;--text:#f4f6ff;--muted:#aab4d2;--purple:#a78bfa;--blue:#60a5fa;--cyan:#67e8f9;--gold:#fbbf24;--green:#4ade80;--red:#fb7185}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Gujarati",sans-serif;background:radial-gradient(circle at 15% 10%,#242052 0,transparent 32%),radial-gradient(circle at 90% 80%,#102b50 0,transparent 30%),var(--bg);padding:20px}
-button,input{font:inherit}
-.wrap{width:min(760px,100%);margin:0 auto}
-header{text-align:center;padding:18px 0 12px}
-.logo{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 0 35px #7c3aed66;font-size:24px;font-weight:900;letter-spacing:-2px}
-h1{font-size:clamp(27px,6vw,42px);margin:13px 0 4px;letter-spacing:.5px}
-.sub{color:var(--muted);margin:0}
-.card{background:linear-gradient(145deg,#151d34ee,#0e1427f5);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,34px);box-shadow:0 20px 70px #0008;backdrop-filter:blur(12px);margin:16px 0}
-.notice{line-height:1.9;color:#e4e9ff}
-.notice strong{color:white}
-.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:800}
-h2{margin:8px 0 14px;font-size:clamp(22px,5vw,30px)}
-.muted{color:var(--muted);line-height:1.7}
-.btn{border:0;border-radius:14px;padding:14px 20px;color:white;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#7c3aed,#2563eb);box-shadow:0 8px 24px #4f46e555;transition:.2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.btn.secondary{background:#202b49;border:1px solid #3b4b78;box-shadow:none}
-.btn.full{width:100%;margin-top:14px}
-input[type=password],input[type=text]{width:100%;padding:15px 16px;border:1px solid #3a4770;border-radius:13px;background:#080e20;color:white;outline:none;margin:10px 0}
-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa22}
-.hidden{display:none!important}
-.notice-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:18px;color:var(--muted);font-size:14px}
-.pill{display:inline-block;padding:6px 11px;border:1px solid #44517a;border-radius:99px;color:#d8dcff;font-size:12px;margin:3px}
-.progress{height:9px;background:#202944;border-radius:99px;overflow:hidden;margin:16px 0}
-.progress>div{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0%;transition:width .3s}
-.question{font-size:21px;font-weight:800;line-height:1.5;margin:18px 0}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.option{border:1px solid #344267;border-radius:14px;padding:14px;background:#111a31;color:#eef2ff;text-align:left;cursor:pointer;min-height:58px}
-.option:hover{border-color:var(--purple);background:#202344}
-.option.selected{border-color:var(--cyan);background:#17314a;box-shadow:0 0 0 2px #67e8f922}
-.option:disabled{cursor:default;opacity:.8}
-.feedback{min-height:28px;margin-top:12px;font-weight:700}
-.scoreline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
-.bigscore{font-size:42px;font-weight:900;color:var(--gold)}
-.reward{border:1px solid #635329;background:#292313;border-radius:18px;padding:18px;text-align:center}
-.daygrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.day{border:1px solid var(--line);background:#111a30;border-radius:17px;padding:16px}
-.day h3{margin:0 0 6px}
-.photo-preview{width:100%;max-height:280px;object-fit:contain;border-radius:16px;background:#080e20;margin-top:12px}
-footer{text-align:center;color:#7783a5;font-size:12px;padding:20px}
-@media(max-width:520px){body{padding:12px}.options,.daygrid{grid-template-columns:1fr}.card{border-radius:19px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <div class="logo">DM</div>
-  <h1>DHRUV M</h1>
-  <p class="sub">THE ULTIMATE CHALLENGE</p>
-</header>
-
-<!-- PAGE 1: ONLY THE NOTICE IS SHOWN FIRST -->
-<section id="noticePage" class="card">
-  <div class="kicker">Important notice</div>
-  <h2>રમત શરૂ કરતાં પહેલાં આ સૂચના વાંચો</h2>
-  <div class="notice">
-    આ ગેમ ધ્રુવ M દ્વારા પૂછવામાં આવેલા પ્રશ્નોના આધારે બનાવવામાં આવી છે. હું નિર્દોષ છું.<br><br>
-    આ ગેમ મસ્તી અને મનોરંજન માટે બનાવવામાં આવી છે. તેમાં કોઈને દુઃખ પહોંચાડવાનો કે ખરાબ રીતે વાયરલ કરવાનો હેતુ નથી. કૃપા કરીને ગેમને મજાક તરીકે જ લો અને દરેક વ્યક્તિની લાગણીઓનું ધ્યાન રાખો.
-  </div>
-  <div class="notice-foot"><span><strong>Created:</strong> Jigar</span><span><strong>Sign:</strong> Dhruv M</span></div>
-  <button class="btn full" id="continueBtn">CONTINUE →</button>
-</section>
-
-<!-- PASSWORD IS NOT SHOWN UNTIL CONTINUE IS PRESSED -->
-<section id="passwordPage" class="card hidden">
-  <div class="kicker">Protected access</div>
-  <h2>Unlock the challenge</h2>
-  <p class="muted">આગળ વધવા માટે પાસવર્ડ દાખલ કરો.</p>
-  <form id="passwordForm">
-    <input id="passwordInput" type="password" placeholder="Enter password" autocomplete="off" required>
-    <button class="btn full" type="submit">UNLOCK GAME</button>
-  </form>
-  <p id="passwordFeedback" class="feedback" aria-live="polite"></p>
-</section>
-
-<section id="quizPage" class="card hidden">
-  <div class="scoreline"><span id="roundLabel">FIRST QUIZ</span><span id="scoreLabel">Points: 0</span></div>
-  <div class="progress"><div id="progressBar"></div></div>
-  <div class="pill" id="questionCounter">Question 1 / 5</div>
-  <div class="question" id="questionText"></div>
-  <div class="options" id="optionsBox"></div>
-  <p id="quizFeedback" class="feedback" aria-live="polite"></p>
-  <button class="btn full" id="submitAnswer" disabled>SUBMIT ANSWER</button>
-</section>
-
-<section id="roundCompletePage" class="card hidden">
-  <div class="kicker">Level completed</div>
-  <h2 id="roundCompleteTitle">Round completed!</h2>
-  <div class="reward"><div class="bigscore" id="roundPoints">0 XP</div><div id="roundMessage">સરસ કામ!</div></div>
-  <button class="btn full" id="nextRoundBtn">CONTINUE →</button>
-</section>
-
-<section id="challengePage" class="card hidden">
-  <div class="kicker">Two-day special</div>
-  <h2>2-DAY VIP CHALLENGE</h2>
-  <p class="muted">બે દિવસના મિની ચેલેન્જ પૂર્ણ કરો અને વધારાના પોઇન્ટ્સ મેળવો.</p>
-  <div class="daygrid">
-    <div class="day">
-      <h3>DAY 01</h3><p class="muted">પ્રથમ દિવસનું મિશન</p>
-      <p>ઝડપી વિચાર: 10 + 15 કેટલા થાય?</p>
-      <input id="day1Answer" type="text" placeholder="તમારો જવાબ">
-      <button class="btn full" id="day1Btn">COMPLETE DAY 1</button>
-      <p class="muted" id="day1Status"></p>
-    </div>
-    <div class="day">
-      <h3>DAY 02</h3><p class="muted">બીજા દિવસનું મિશન</p>
-      <p>ઝડપી વિચાર: 9 × 5 કેટલા થાય?</p>
-      <input id="day2Answer" type="text" placeholder="તમારો જવાબ" disabled>
-      <button class="btn full" id="day2Btn" disabled>COMPLETE DAY 2</button>
-      <p class="muted" id="day2Status">Day 1 પૂર્ણ થયા પછી 24 કલાકે ખુલશે.</p>
-    </div>
-  </div>
-  <p class="scoreline"><span>Quiz points: <strong id="quizTotal">0</strong></span><span>Challenge points: <strong id="challengeTotal">0</strong></span></p>
-  <p class="muted">નોંધ: બે દિવસનો સમય આ બ્રાઉઝરમાં સાચવવામાં આવે છે. બ્રાઉઝરનો ડેટા કાઢવાથી પ્રગતિ રીસેટ થઈ શકે છે.</p>
-  <button class="btn full" id="toPhotoBtn" disabled>UNLOCK PHOTO PAGE</button>
-</section>
-
-<section id="photoPage" class="card hidden">
-  <div class="kicker">Next unlock</div>
-  <h2>NOW IT'S TIME FOR DHRUV'S PHOTO!</h2>
-  <p class="muted">ધ્રુવનો ફોટો પસંદ કરો. ફોટો આ બ્રાઉઝરમાં જ preview થશે.</p>
-  <input type="file" id="photoInput" accept="image/*">
-  <img id="photoPreview" class="photo-preview hidden" alt="Selected photo preview">
-  <button class="btn full" id="photoContinueBtn" disabled>UNLOCK NEXT GAME</button>
-</section>
-
-<section id="nextGamePage" class="card hidden">
-  <div class="kicker">Secret level unlocked</div>
-  <h2>🎉 NEXT GAME UNLOCKED!</h2>
-  <p class="muted">તમે બધા Quiz Levels અને બે દિવસનો Challenge પૂર્ણ કર્યો.</p>
-  <div class="reward">
-    <div class="bigscore" id="finalScore">0 XP</div>
-    <strong>ULTIMATE CHALLENGER</strong>
-    <p class="muted">આગળની ગેમ ટૂંક સમયમાં અહીં ઉમેરવામાં આવશે.</p>
-  </div>
-  <button class="btn secondary full" id="restartBtn">RESTART GAME</button>
-</section>
-
-<footer>Created: Jigar · Sign: Dhruv M · Made for fun</footer>
-</div>
-
+:root{--bg:#070713;--panel:#111329;--line:#8c4dff;--purple:#a855f7;--blue:#22d3ee;--green:#22c55e;--red:#fb435a;--gold:#facc15}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 0%,#22205a 0,transparent 40%),radial-gradient(ellipse at 100% 30%,#102c56 0,transparent 35%),var(--bg);color:#f7f5ff;font-family:system-ui,'Noto Sans Gujarati',sans-serif}button,input{font:inherit}button{border:1px solid #a78bfa88;border-radius:13px;padding:12px 18px;color:#fff;font-weight:800;background:linear-gradient(120deg,#6d28d9,#2563eb);box-shadow:0 0 18px #7c3aed44;cursor:pointer}button:active{transform:scale(.98)}.wrap{width:min(960px,94%);margin:0 auto;padding:22px 0 45px}.brand{text-align:center;padding:22px 10px}.brand small{letter-spacing:4px;color:#a5f3fc}.brand h1{margin:4px 0;font-size:clamp(30px,7vw,58px);font-weight:1000;letter-spacing:1px;background:linear-gradient(90deg,#fff,#a78bfa,#67e8f9);color:transparent;background-clip:text;text-shadow:0 0 30px #8b5cf677}.brand p{color:#c4b5fd}.panel{background:linear-gradient(145deg,#14152ddd,#090b1ceF);border:1px solid #8b5cf788;border-radius:20px;padding:22px;box-shadow:0 0 28px #5b21b644,inset 0 0 22px #312e8144;margin:14px 0}.center{text-align:center}.hidden{display:none!important}.muted{color:#b8b5d3;line-height:1.7}.notice{border:1px solid #fbbf2466;background:#42200655;padding:13px;border-radius:13px;line-height:1.8}.field{width:100%;max-width:420px;background:#080b1b;border:1px solid #8b5cf7;color:white;border-radius:12px;padding:13px;margin:8px 0}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.choice{background:#15152e;border:1px solid #6366f1;color:white;text-align:left}.choice.correct{border-color:#22c55e;background:#064e3b}.choice.wrong{border-color:#fb435a;background:#4c0519}.tag{display:inline-block;border-radius:99px;padding:5px 12px;background:#312e81;color:#ddd6fe;font-size:13px}.bar{height:9px;background:#282844;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#22d3ee);width:0}.section-title{font-size:clamp(22px,5vw,32px);margin:5px 0 12px}.bad{color:#fb7185}.good{color:#4ade80}.stat{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#ddd6fe}.photo-preview{max-width:220px;max-height:220px;object-fit:cover;border-radius:16px;border:2px solid #a78bfa;display:block;margin:12px auto}.footer{text-align:center;color:#8f8cae;font-size:12px;padding:20px}.lock{color:#facc15}.game-frame{width:100%;height:min(78vh,760px);border:1px solid #8b5cf7;border-radius:16px;background:#091522}.small{font-size:12px;color:#aaa7c8}
+@media(max-width:560px){.panel{padding:17px}.choices{grid-template-columns:1fr}.brand{padding-top:10px}}
+</style></head><body><main class="wrap">
+<header class="brand"><small>PREMIUM FRIENDSHIP GAME</small><h1>DHRUV M</h1><p>THE ULTIMATE CHALLENGE</p></header>
+<section id="disclaimer" class="panel center"><h2 class="section-title">🎮 રમત શરૂ કરતા પહેલાં</h2><div class="notice">આ ગેમ ધ્રુવ M દ્વારા પૂછવામાં આવેલા પ્રશ્નોના આધારે બનાવવામાં આવી છે. હું નિર્દોષ છું.<br>આ ગેમ મસ્તી અને મનોરંજન માટે બનાવવામાં આવી છે. તેમાં કોઈને દુઃખ પહોંચાડવાનો કે ખરાબ રીતે વાયરલ કરવાનો હેતુ નથી. કૃપા કરીને ગેમને મજાક તરીકે જ લો અને દરેક વ્યક્તિની લાગણીઓનું ધ્યાન રાખો.</div><p class="muted">Created: Jigar<br>Sign: Dhruv M</p><button id="continue">CONTINUE ➜</button></section>
+<section id="password" class="panel center hidden"><h2 class="section-title">🔐 Enter Game Password</h2><input id="pass" class="field" type="password" placeholder="પાસવર્ડ દાખલ કરો" autocomplete="off"><br><button id="unlock">UNLOCK GAME</button><p id="passMsg" class="small"></p></section>
+<section id="quiz" class="panel hidden"><div class="stat"><span id="roundTag" class="tag">BAD QUESTIONS</span><span id="progress">Question 1 / 10</span><span id="score">Score: 0</span></div><div class="bar"><span id="progressBar"></span></div><h2 id="qTitle" class="section-title"></h2><div id="answers" class="choices"></div><p id="feedback" class="muted center" aria-live="polite"></p><div class="center"><button id="next" class="hidden">આગળનો પ્રશ્ન ➜</button></div></section>
+<section id="dayDone" class="panel center hidden"><h2 class="section-title good">🏆 આજની ગેમ પૂર્ણ!</h2><p class="muted">BAD QUESTIONS અને GOOD QUESTIONS બંને વિભાગ પૂર્ણ થયા.</p><p id="finalScore" class="tag"></p><button id="toPhoto">📸 ફોટો અપલોડ પેજ પર જાઓ</button></section>
+<section id="photo" class="panel center hidden"><h2 class="section-title">📸 Upload Dhruv's Photo</h2><p class="muted">જો તમારી પાસે ધ્રુવનો ફોટો હોય તો અહીં પસંદ કરો, પછી Instagram પર અમને DMમાં મોકલો.</p><input id="photoFile" class="field" type="file" accept="image/*"><img id="preview" class="photo-preview hidden" alt="પસંદ કરેલો ફોટો"><div class="notice">📩 ફોટો સીધો Instagram DMમાં મોકલવા માટે નીચેનું બટન દબાવો અને ચેટમાં ફોટો attach કરીને મોકલો.<br><b>જો આગળ ફોટો મળશે તો જ ગેમ જોવા મળશે.</b></div><div class="row" style="margin-top:14px"><button id="instagram">Instagram પર ફોટો મોકલો ↗</button></div><p class="small">વેબસાઇટ Instagram પર ફોટો આપમેળે મોકલી શકતી નથી. ફોટો જાતે DMમાં મોકલવો પડશે.</p><hr style="border-color:#45406c;margin:22px 0"><h3>🔒 Owner Approval</h3><p class="muted">ફોટો મળ્યા પછી ગેમના માલિક પાસેથી મળેલો મંજૂરી કોડ અહીં દાખલ કરો.</p><input id="approval" class="field" type="password" placeholder="મંજૂરી કોડ"><br><button id="approve">UNLOCK SECRET GAME</button><p id="approvalMsg" class="small"></p><p class="small">નોંધ: આ માત્ર static demo approval છે; વાસ્તવિક સુરક્ષિત ચકાસણી માટે server/backend જરૂરી છે.</p></section>
+<section id="tank" class="panel hidden"><div class="stat"><h2 class="section-title">🚀 SECRET LEVEL — TANK BATTLE</h2><span class="tag">3D GAME</span></div><p class="muted">ટાંક ચલાવો, દુશ્મનોને હરાવો અને તમારો બેસ્ટ સ્કોર બનાવો.</p><iframe id="tankFrame" class="game-frame" title="ટાંક યુદ્ધ 3D Battle" allow="autoplay"></iframe></section>
+<footer class="footer">DHRUV M · THE ULTIMATE CHALLENGE<br>Created by JIGAR SOLANKI</footer></main>
 <script>
-/*
-  IMPORTANT:
-  This is a standalone GitHub Pages demo. The password and answer key
-  are inside this browser-side file, so a technical visitor can inspect
-  the source. For genuinely private answers/passwords, use a server.
-*/
-const GAME_PASSWORD = "@1234123";
-const POINTS_PER_QUESTION = 100; // Round 1: 100 XP each; Round 2: 150 XP each.
-
-const rounds = [
- {name:"FIRST QUIZ", questions:[
-  {q:"મારું નામ શું છે?", options:["એસ્ટ્રોનોયડ","ચાંદ","ગોળીઓ","મૂકો"], answer:2},
-  {q:"મારા પાપા કોણ છે?", options:["મુકેશ અંબાણી","મીની મુકેશ","મૂકો","મુકેશભાઈ રૂખડા"], answer:3},
-  {q:"મારું કામ શું છે?", options:["અમને ખુશ રાખવા","રોસ્ટેડ","ગામની ઘાણી કાઢવી","કે ગામનો લેવો"], answer:1},
-  {q:"હું ધ્રુવ છું પણ કોનો?", options:["ગામનો","દોસ્તો","પાપાનો","મમ્મીનો"], answer:0},
-  {q:"સૌથી વધારે પૈસાનો પાવર કોણ કરે?", options:["મુકેશભાઈ રૂખડા","ધ્રુવ M","નવા પાપા","ઉર્વિત"], answer:1}
- ]},
- {name:"SECOND QUIZ", questions:[
-  {q:"ધ્રુવ સારો છે — કઈ બાબતમાં?", options:["પૈસા બાબતે","ખવડાવવા બાબતે","રહેવા બાબતે","મજાક બાબતે"], answer:2},
-  {q:"ધ્રુવનું રોસ્ટેડ લેવલ કેટલું છે?", options:["Low","High","Full Up","Pro High"], answer:3},
-  {q:"મુસીબતમાં સૌથી વધારે સાથ કોણ આપે?", options:["ધ્રુવ M","ધ્રુવ V","Urvit","અન્ય"], answer:0},
-  {q:"ધ્રુવ દોસ્ત સારો છે?", options:["ક્યારેક","રોજ","દિવસે દિવસે","અમુક સમયે"], answer:3},
-  {q:"ધ્રુવનો મસ્તીભર્યો અંદાજ કેવો છે?", options:["મસ્તીખોર","શાંત","હસમુખો","સમજદાર"], answer:0}
- ]}
-];
-
-const pages=["noticePage","passwordPage","quizPage","roundCompletePage","challengePage","photoPage","nextGamePage"];
-function showPage(id){pages.forEach(p=>document.getElementById(p).classList.toggle("hidden",p!==id));window.scrollTo({top:0,behavior:"smooth"});}
-let roundIndex=0, questionIndex=0, selected=-1, quizPoints=0, challengePoints=0, roundPoints=[0,0];
-const $=id=>document.getElementById(id);
-
-$("continueBtn").addEventListener("click",()=>showPage("passwordPage"));
-$("passwordForm").addEventListener("submit",e=>{
- e.preventDefault();
- if($("passwordInput").value===GAME_PASSWORD){$("passwordFeedback").textContent="Access granted!";startQuiz();}
- else{$("passwordFeedback").textContent="પાસવર્ડ ખોટો છે. ફરી પ્રયત્ન કરો.";$("passwordFeedback").style.color="var(--red)";}
-});
-function startQuiz(){roundIndex=0;questionIndex=0;selected=-1;renderQuestion();showPage("quizPage");}
-function renderQuestion(){
- const round=rounds[roundIndex],item=round.questions[questionIndex];
- $("roundLabel").textContent=round.name;
- $("scoreLabel").textContent="Points: "+quizPoints;
- $("questionCounter").textContent=`Question ${questionIndex+1} / ${round.questions.length}`;
- $("progressBar").style.width=((questionIndex/round.questions.length)*100)+"%";
- $("questionText").textContent=item.q;
- $("optionsBox").innerHTML="";
- $("quizFeedback").textContent="";
- selected=-1;$("submitAnswer").disabled=true;
- item.options.forEach((opt,i)=>{
-  const b=document.createElement("button");b.className="option";b.type="button";b.textContent=String.fromCharCode(65+i)+". "+opt;
-  b.addEventListener("click",()=>{selected=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("submitAnswer").disabled=false;});
-  $("optionsBox").appendChild(b);
- });
-}
-$("submitAnswer").addEventListener("click",()=>{
- const item=rounds[roundIndex].questions[questionIndex];
- if(selected===item.answer){
-  const earned=roundIndex===0?100:150; quizPoints+=earned; roundPoints[roundIndex]+=earned;
-  $("quizFeedback").style.color="var(--green)";
-  $("quizFeedback").textContent="સાચો જવાબ! +"+earned+" points";
-  $("submitAnswer").disabled=true;
-  document.querySelectorAll(".option").forEach(b=>b.disabled=true);
-  setTimeout(()=>{
-   questionIndex++;
-   if(questionIndex<rounds[roundIndex].questions.length){renderQuestion();}
-   else{finishRound();}
-  },650);
- }else{
-  $("quizFeedback").style.color="var(--red)";
-  $("quizFeedback").textContent="ખોટો જવાબ. ફરીથી પ્રયત્ન કરો.";
-  $("submitAnswer").disabled=true;
-  document.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
-  selected=-1;
-  setTimeout(()=>{$("quizFeedback").textContent="";$("submitAnswer").disabled=true;},850);
- }
-});
-function finishRound(){
- $("progressBar").style.width="100%";
- $("roundCompleteTitle").textContent=rounds[roundIndex].name+" COMPLETED!";
- $("roundPoints").textContent=roundPoints[roundIndex]+" XP";
- $("roundMessage").textContent="તમારા કુલ Quiz Points: "+quizPoints;
- $("nextRoundBtn").textContent=roundIndex===0?"START SECOND QUIZ →":"START 2-DAY CHALLENGE →";
- showPage("roundCompletePage");
-}
-$("nextRoundBtn").addEventListener("click",()=>{
- if(roundIndex===0){roundIndex=1;questionIndex=0;renderQuestion();showPage("quizPage");}
- else{updateChallengeUI();showPage("challengePage");}
-});
-
-// Two-day progress is stored locally in this browser.
-const DAY1_KEY="dhruv_day1_time_v1",DAY2_KEY="dhruv_day2_done_v1";
-function updateChallengeUI(){
- $("quizTotal").textContent=quizPoints;
- $("challengeTotal").textContent=challengePoints;
- const day1=localStorage.getItem(DAY1_KEY);
- const day2=localStorage.getItem(DAY2_KEY)==="yes";
- if(day1){$("day1Status").textContent="Completed: +200 points";$("day1Btn").disabled=true;}
- const day2Ready=day1 && Date.now()-Number(day1)>=24*60*60*1000;
- $("day2Answer").disabled=!day2Ready||day2;
- $("day2Btn").disabled=!day2Ready||day2;
- if(day2Ready&&!day2)$("day2Status").textContent="Day 2 is unlocked!";
- if(day2){$("day2Status").textContent="Completed: +300 points";}
- if(day1&&!day2&&!day2Ready){
-  const hours=Math.ceil((24*60*60*1000-(Date.now()-Number(day1)))/3600000);
-  $("day2Status").textContent=`Day 2 લગભગ ${hours} કલાક પછી ખુલશે.`;
- }
- $("toPhotoBtn").disabled=!(day1&&day2);
-}
-$("day1Btn").addEventListener("click",()=>{
- if($("day1Answer").value.trim()==="25"){
-  localStorage.setItem(DAY1_KEY,String(Date.now()));challengePoints+=200;
-  $("day1Status").textContent="સાચું! Day 1 completed. +200 points";
-  updateChallengeUI();
- }else $("day1Status").textContent="જવાબ ફરી તપાસો.";
-});
-$("day2Btn").addEventListener("click",()=>{
- if($("day2Answer").value.trim()==="45"){
-  localStorage.setItem(DAY2_KEY,"yes");challengePoints+=300;
-  $("day2Status").textContent="સાચું! Day 2 completed. +300 points";
-  updateChallengeUI();
- }else $("day2Status").textContent="જવાબ ફરી તપાસો.";
-});
-$("toPhotoBtn").addEventListener("click",()=>showPage("photoPage"));
-$("photoInput").addEventListener("change",()=>{
- const file=$("photoInput").files[0];
- if(!file){$("photoPreview").classList.add("hidden");$("photoContinueBtn").disabled=true;return;}
- if(!file.type.startsWith("image/"))return;
- const reader=new FileReader();
- reader.onload=()=>{$("photoPreview").src=reader.result;$("photoPreview").classList.remove("hidden");$("photoContinueBtn").disabled=false;};
- reader.readAsDataURL(file);
-});
-$("photoContinueBtn").addEventListener("click",()=>{
- $("finalScore").textContent=(quizPoints+challengePoints)+" XP";
- showPage("nextGamePage");
-});
-$("restartBtn").addEventListener("click",()=>{
- localStorage.removeItem(DAY1_KEY);localStorage.removeItem(DAY2_KEY);
- quizPoints=0;challengePoints=0;roundPoints=[0,0];roundIndex=0;questionIndex=0;
- $("passwordInput").value="";$("day1Answer").value="";$("day2Answer").value="";
- $("day1Btn").disabled=false;$("day2Btn").disabled=true;
- showPage("noticePage");
-});
-</script>
-</body>
-</html>
+(()=>{
+const $=id=>document.getElementById(id);const show=id=>{['disclaimer','password','quiz','dayDone','photo','tank'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)};
+// Change this to your actual Instagram profile link after copying Share Profile URL.
+const INSTAGRAM_PROFILE_URL='https://www.instagram.com/';
+// Give this approval code privately only after you receive and check the photo.
+// IMPORTANT: A code stored in a public HTML file is not truly secret.
+const OWNER_APPROVAL_CODE='DHRUV-APPROVED-2026';
+const GAME_PASSWORD='@1234123';
+const questions=[
+{type:'bad',q:'મારું નામ શું છે?',a:['એસ્ટ્રોનોયડ','ચાંદ','ગોળીઓ','મૂકો'],c:2},
+{type:'bad',q:'મારા પાપા કોણ છે?',a:['મૂકેશ અંબાણી','મીની મુકેશ','મૂકો','મુકેશભાઈ રૂખડા'],c:3},
+{type:'bad',q:'મારું કામ શું છે?',a:['અમને ખુશ રાખવા','રોસ્ટેડ','ગામની ઘાણી કાઢવી','કે ગામનો લેવો'],c:1},
+{type:'bad',q:'હું ધ્રુવ છું પણ કોનો?',a:['ગામનો','દોસ્તો','પાપાનો','મમ્મીનો'],c:0},
+{type:'bad',q:'સૌથી વધારે પૈસાનો પાવર કોણ કરે?',a:['મુકેશભાઈ રૂખડા','ધ્રુવ M','નવા પાપા','ઉર્વિત'],c:1},
+{type:'good',q:'ધ્રુવ સારો છે — કઈ બાબતમાં?',a:['પૈસા બાબતે','ખવડાવવા બાબતે','રહેવા બાબતે','મજાક બાબતે'],c:2},
+{type:'good',q:'ધ્રુવનું રોસ્ટેડ લેવલ કેટલું છે?',a:['Low','High','Full Up','Pro High'],c:3},
+{type:'good',q:'મુસીબતમાં સૌથી વધારે સાથ કોણ આપે?',a:['ધ્રુવ M','ધ્રુવ V','Urvit','અન્ય'],c:0},
+{type:'good',q:'ધ્રુવ દોસ્ત સારો છે?',a:['ક્યારેક','રોજ','દિવસે દિવસે','અમુક સમયે'],c:3},
+{type:'good',q:'ધ્રુવ કેવો છે?',a:['બાઠીયો','લાંબો','ટૂંકો','ગોટીયો'],c:0}
+];let index=0,points=0,answered=false;
+$('continue').onclick=()=>show('password');$('unlock').onclick=()=>{if($('pass').value===GAME_PASSWORD){index=0;points=0;renderQuestion();show('quiz')}else $('passMsg').textContent='ખોટો પાસવર્ડ, ફરી પ્રયત્ન કરો.'};$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
+function renderQuestion(){let q=questions[index];answered=false;$('roundTag').textContent=q.type==='bad'?'🔴 BAD QUESTIONS · મસ્તીભર્યું રોસ્ટ':'🟢 GOOD QUESTIONS · સારા પ્રશ્નો';$('roundTag').style.background=q.type==='bad'?'#7f1d1d':'#14532d';$('progress').textContent=`Question ${index+1} / ${questions.length}`;$('score').textContent='Score: '+points;$('progressBar').style.width=((index)/questions.length*100)+'%';$('qTitle').textContent=q.q;$('feedback').textContent='એક જવાબ પસંદ કરો.';$('next').classList.add('hidden');$('answers').innerHTML='';q.a.forEach((answer,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+') '+answer;b.onclick=()=>choose(i,b);$('answers').appendChild(b)})}
+function choose(i,btn){if(answered)return;let q=questions[index];if(i===q.c){answered=true;points+=100;btn.classList.add('correct');$('feedback').textContent='સાચો જવાબ! +100 XP 🎉';[...$('answers').children].forEach(b=>b.disabled=true);$('score').textContent='Score: '+points;$('next').classList.remove('hidden')}else{$('feedback').textContent='અરે! આ જવાબ સાચો નથી, ફરી પ્રયત્ન કરો 😄';btn.classList.add('wrong');setTimeout(()=>btn.classList.remove('wrong'),500)}}
+$('next').onclick=()=>{index++;if(index<questions.length)renderQuestion();else{$('finalScore').textContent='તમારો સ્કોર: '+points+' XP';show('dayDone')}};$('toPhoto').onclick=()=>show('photo');$('photoFile').onchange=e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('કૃપા કરીને image file પસંદ કરો.');return}let u=URL.createObjectURL(f);$('preview').src=u;$('preview').classList.remove('hidden')};$('instagram').onclick=()=>window.open(INSTAGRAM_PROFILE_URL,'_blank','noopener');$('approve').onclick=()=>{if($('approval').value===OWNER_APPROVAL_CODE){show('tank');if(!$('tankFrame').srcdoc)$('tankFrame').srcdoc=atob('PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZ3UiPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSxtYXhpbXVtLXNjYWxlPTEsdXNlci1zY2FsYWJsZT1ubyI+PG1ldGEgbmFtZT0idGhlbWUtY29sb3IiIGNvbnRlbnQ9IiMwODEzMjEiPjx0aXRsZT7gqp/gqr7gqoLgqpUg4Kqv4KuB4Kqm4KuN4KqnIOKAlCAzRCBCYXR0bGU8L3RpdGxlPjxzdHlsZT4KKntib3gtc2l6aW5nOmJvcmRlci1ib3h9aHRtbCxib2R5e21hcmdpbjowO3dpZHRoOjEwMCU7aGVpZ2h0OjEwMCU7b3ZlcmZsb3c6aGlkZGVuO2JhY2tncm91bmQ6IzA5MTUyMjtjb2xvcjojZmZmO2ZvbnQtZmFtaWx5OnN5c3RlbS11aSwnTm90byBTYW5zIEd1amFyYXRpJyxzYW5zLXNlcmlmO3RvdWNoLWFjdGlvbjpub25lO3VzZXItc2VsZWN0Om5vbmV9Y2FudmFze2Rpc3BsYXk6YmxvY2t9YnV0dG9ue2ZvbnQ6aW5oZXJpdDtjdXJzb3I6cG9pbnRlcjtjb2xvcjojZmZmO2JvcmRlcjoxcHggc29saWQgIzdlZGZmZjY2O2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDEzNWRlZywjMTI2MThiLCMxNzJiNTMpO2JvcmRlci1yYWRpdXM6MTRweDtwYWRkaW5nOjEwcHggMTRweDtmb250LXdlaWdodDo4MDB9I2h1ZHtwb3NpdGlvbjpmaXhlZDt0b3A6MTBweDtsZWZ0OjEwcHg7ei1pbmRleDoyO3BhZGRpbmc6OXB4IDEycHg7Ym9yZGVyOjFweCBzb2xpZCAjOGRlOGZmNjY7Ym9yZGVyLXJhZGl1czoxM3B4O2JhY2tncm91bmQ6IzA3MTMyMWQ5O2ZvbnQtc2l6ZToxM3B4O2xpbmUtaGVpZ2h0OjEuNjttaW4td2lkdGg6MTM1cHg7cG9pbnRlci1ldmVudHM6bm9uZX0jaGVhbHRoT3V0ZXJ7aGVpZ2h0OjdweDtiYWNrZ3JvdW5kOiMzNDQ0NTQ7Ym9yZGVyLXJhZGl1czoyMHB4O292ZXJmbG93OmhpZGRlbn0jaGVhbHRoe2hlaWdodDoxMDAlO3dpZHRoOjEwMCU7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoOTBkZWcsIzM5ZTU4YSwjZDhlZjU5KX0jdG9we3Bvc2l0aW9uOmZpeGVkO3JpZ2h0OjlweDt0b3A6OXB4O3otaW5kZXg6MztkaXNwbGF5OmZsZXg7Z2FwOjZweH0jdG9wIGJ1dHRvbntwYWRkaW5nOjdweCA5cHg7Zm9udC1zaXplOjEycHh9I2ZpcmV7cG9zaXRpb246Zml4ZWQ7cmlnaHQ6MjBweDtib3R0b206MjRweDt3aWR0aDo4MnB4O2hlaWdodDo4MnB4O2JvcmRlci1yYWRpdXM6NTAlO2JhY2tncm91bmQ6cmFkaWFsLWdyYWRpZW50KGNpcmNsZSBhdCAzNSUgMzAlLCNmZjlhNjksI2M1MjIzMiA3MCUpO2JvcmRlcjozcHggc29saWQgI2ZmZDhjODtmb250LXNpemU6MTdweDt6LWluZGV4OjN9I2pveXtwb3NpdGlvbjpmaXhlZDtsZWZ0OjE4cHg7Ym90dG9tOjIwcHg7d2lkdGg6MTE4cHg7aGVpZ2h0OjExOHB4O2JvcmRlci1yYWRpdXM6NTAlO2JvcmRlcjoycHggc29saWQgI2E0ZWFmZjg4O2JhY2tncm91bmQ6IzA3MTMyMTk5O3otaW5kZXg6Mzt0b3VjaC1hY3Rpb246bm9uZX0ja25vYntwb3NpdGlvbjphYnNvbHV0ZTt3aWR0aDo0NnB4O2hlaWdodDo0NnB4O2xlZnQ6MzRweDt0b3A6MzRweDtib3JkZXItcmFkaXVzOjUwJTtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgxMzVkZWcsIzhjZWNmZiwjMjM3MmE4KTtwb2ludGVyLWV2ZW50czpub25lfSNtZW51e3Bvc2l0aW9uOmZpeGVkO2luc2V0OjA7ei1pbmRleDo1O2Rpc3BsYXk6ZmxleDtmbGV4LWRpcmVjdGlvbjpjb2x1bW47YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpjZW50ZXI7Z2FwOjEycHg7dGV4dC1hbGlnbjpjZW50ZXI7cGFkZGluZzoxOHB4O2JhY2tncm91bmQ6cmFkaWFsLWdyYWRpZW50KGVsbGlwc2UgYXQgdG9wLCMxNzQ2NmEsIzA4MTMyMSA3MCUpfWgxe21hcmdpbjowO2NvbG9yOiM5ZGVhZmY7Zm9udC1zaXplOmNsYW1wKDMwcHgsOHZ3LDQ4cHgpO3RleHQtc2hhZG93OjAgMCAyMHB4ICMwMGJmZmZ9I2dve2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDEzNWRlZywjZmZjZjY5LCNmZjg3M2YpO2NvbG9yOiMxNzIwMmE7Ym9yZGVyOjA7cGFkZGluZzoxM3B4IDMwcHg7Zm9udC1zaXplOjE3cHh9I3BhdXNlTGF5ZXJ7cG9zaXRpb246Zml4ZWQ7aW5zZXQ6MDt6LWluZGV4OjQ7ZGlzcGxheTpub25lO2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO2JhY2tncm91bmQ6IzAyMDkxM2FhO2ZvbnQtc2l6ZToyOHB4O2ZvbnQtd2VpZ2h0OjkwMDtwb2ludGVyLWV2ZW50czpub25lfS5oaW50e2ZvbnQtc2l6ZToxMnB4O2NvbG9yOiNhOWMzZDQ7bGluZS1oZWlnaHQ6MS42O21heC13aWR0aDo1MDBweH0KPC9zdHlsZT48L2hlYWQ+PGJvZHk+CjxkaXYgaWQ9Imh1ZCI+4Kqq4KuL4KqH4Kqo4KuN4KqfOiAwPGJyPuCqteCrh+CqtTogMTxicj7gqrngq4fgqrLgq43gqqU8ZGl2IGlkPSJoZWFsdGhPdXRlciI+PGRpdiBpZD0iaGVhbHRoIj48L2Rpdj48L2Rpdj48c3BhbiBpZD0iZW5lbWllcyI+4Kqm4KuB4Kq24KuN4Kqu4KqoOiAwPC9zcGFuPjxicj48c3BhbiBpZD0iYmVzdCI+4Kqs4KuH4Kq44KuN4KqfOiAwPC9zcGFuPjwvZGl2PjxkaXYgaWQ9InRvcCI+PGJ1dHRvbiBpZD0icGF1c2UiPuKFoSBQYXVzZTwvYnV0dG9uPjxidXR0b24gaWQ9InNvdW5kIj7wn5SKIOCqheCqteCqvuCqnDwvYnV0dG9uPjwvZGl2PjxkaXYgaWQ9ImpveSI+PGRpdiBpZD0ia25vYiI+PC9kaXY+PC9kaXY+PGJ1dHRvbiBpZD0iZmlyZSI+4Kqr4Kq+4Kqv4KqwPC9idXR0b24+PGRpdiBpZD0icGF1c2VMYXllciI+4Kqw4Kqu4KqkIOCqsOCri+CqleCqvuCqiCDgqpvgq4c8L2Rpdj4KPGRpdiBpZD0ibWVudSI+PGgxPuCqn+CqvuCqguCqlSDgqq/gq4Hgqqbgq43gqqc8L2gxPjxkaXYgY2xhc3M9ImhpbnQiPjxiPjNEIFRBTksgQkFUVExFPC9iPjxicj7gqqTgqq7gqr7gqrDgqr4g4Kqf4Kq+4KqC4KqV4Kqo4KuHIOCqrOCqmuCqvuCqteCriywg4Kqm4KuB4Kq24KuN4Kqu4Kqo4KuL4Kqo4KuHIOCqueCqsOCqvuCqteCriyDgqoXgqqjgq4cg4Kqq4KuL4KqH4Kqo4KuN4KqfIOCqruCrh+Cqs+CqteCriy48YnI+PGJyPjxiPuCqruCri+CqrOCqvuCqh+Cqsjo8L2I+IOCqoeCqvuCqrOCrgCDgqqzgqr7gqpzgq4Egam95c3RpY2vgqqXgq4Ag4Kqf4Kq+4KqC4KqVIOCqmuCqsuCqvuCqteCriyDgqoXgqqjgq4cg4Kqr4Kq+4Kqv4KqwIOCqpuCqrOCqvuCqteCriy48YnI+PGI+4KqV4Kqu4KuN4Kqq4KuN4Kqv4KuB4Kqf4KqwOjwvYj4gVy9TIOCqhuCql+Cqsy3gqqrgqr7gqpvgqrMsIEEvRCDgqqvgq4fgqrDgqrXgq4ssIFNwYWNlIOCqq+CqvuCqr+CqsC48L2Rpdj48bGFiZWw+4Kqu4KuB4Kq24KuN4KqV4KuH4Kqy4KuAOiA8c2VsZWN0IGlkPSJkaWZmaWN1bHR5IiBzdHlsZT0icGFkZGluZzo4cHg7Ym9yZGVyLXJhZGl1czo4cHg7YmFja2dyb3VuZDojMTAyODNjO2NvbG9yOndoaXRlIj48b3B0aW9uIHZhbHVlPSIxIj7gqrjgqrDgqrM8L29wdGlvbj48b3B0aW9uIHZhbHVlPSIxLjM1IiBzZWxlY3RlZD7gqq7gqqfgq43gqq/gqq48L29wdGlvbj48b3B0aW9uIHZhbHVlPSIxLjgiPuCqleCqoOCqv+CqqDwvb3B0aW9uPjwvc2VsZWN0PjwvbGFiZWw+PGJ1dHRvbiBpZD0iZ28iPuCqsOCqruCqpCDgqrbgqrDgq4Ig4KqV4Kqw4KuLPC9idXR0b24+PGRpdiBjbGFzcz0iaGludCI+QmVzdCBTY29yZSDgqoYg4Kqh4Kq/4Kq14Kq+4KqH4Kq44Kqu4Kq+4KqCIOCquOCrh+CqtSDgqqXgqrbgq4cuPC9kaXY+PC9kaXY+CjxzY3JpcHQgc3JjPSJodHRwczovL2NkbmpzLmNsb3VkZmxhcmUuY29tL2FqYXgvbGlicy90aHJlZS5qcy9yMTI4L3RocmVlLm1pbi5qcyI+PC9zY3JpcHQ+PHNjcmlwdD4KKCgpPT57Y29uc3QgJD1pZD0+ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaWQpO2lmKCF3aW5kb3cuVEhSRUUpeyQoJ21lbnUnKS5pbm5lckhUTUw9JzxoMT5UaHJlZS5qcyDgqrLgq4vgqqEg4Kql4Kqv4KuB4KqCIOCqqOCqpeCrgDwvaDE+PHA+4KqH4Kqo4KuN4Kqf4Kqw4Kqo4KuH4KqfIOCqmuCqvuCqsuCrgSDgqpXgqrDgq4Dgqqjgq4cg4Kqq4KuH4KqcIOCqq+CqsOCrgCDgqpbgq4vgqrLgq4suPC9wPic7cmV0dXJufWNvbnN0IHJlbmRlcmVyPW5ldyBUSFJFRS5XZWJHTFJlbmRlcmVyKHthbnRpYWxpYXM6dHJ1ZX0pO3JlbmRlcmVyLnNldFBpeGVsUmF0aW8oTWF0aC5taW4oZGV2aWNlUGl4ZWxSYXRpbywxLjUpKTtyZW5kZXJlci5zaGFkb3dNYXAuZW5hYmxlZD10cnVlO2RvY3VtZW50LmJvZHkucHJlcGVuZChyZW5kZXJlci5kb21FbGVtZW50KTtjb25zdCBzY2VuZT1uZXcgVEhSRUUuU2NlbmUoKTtzY2VuZS5iYWNrZ3JvdW5kPW5ldyBUSFJFRS5Db2xvcigweDkxYjlkMik7c2NlbmUuZm9nPW5ldyBUSFJFRS5Gb2coMHg5MWI5ZDIsNDUsMTI1KTtjb25zdCBjYW1lcmE9bmV3IFRIUkVFLlBlcnNwZWN0aXZlQ2FtZXJhKDY2LDEsLjEsMjIwKTtmdW5jdGlvbiByZXNpemUoKXtyZW5kZXJlci5zZXRTaXplKGlubmVyV2lkdGgsaW5uZXJIZWlnaHQpO2NhbWVyYS5hc3BlY3Q9aW5uZXJXaWR0aC9pbm5lckhlaWdodDtjYW1lcmEudXBkYXRlUHJvamVjdGlvbk1hdHJpeCgpfWFkZEV2ZW50TGlzdGVuZXIoJ3Jlc2l6ZScscmVzaXplKTtyZXNpemUoKTtzY2VuZS5hZGQobmV3IFRIUkVFLkhlbWlzcGhlcmVMaWdodCgweGU4ZjdmZiwweDUzNjEzYywxLjA1KSk7Y29uc3Qgc3VuPW5ldyBUSFJFRS5EaXJlY3Rpb25hbExpZ2h0KDB4ZmZmMGNmLDEuMik7c3VuLnBvc2l0aW9uLnNldCgtMjUsNDUsMjUpO3N1bi5jYXN0U2hhZG93PXRydWU7c2NlbmUuYWRkKHN1bik7Y29uc3QgbWF0PWM9Pm5ldyBUSFJFRS5NZXNoU3RhbmRhcmRNYXRlcmlhbCh7Y29sb3I6Yyxyb3VnaG5lc3M6LjgsbWV0YWxuZXNzOi4xfSksYm94PSh3LGgsZCk9Pm5ldyBUSFJFRS5Cb3hHZW9tZXRyeSh3LGgsZCk7ZnVuY3Rpb24gbWVzaChnZW8sYyxwYXJlbnQ9c2NlbmUseD0wLHk9MCx6PTApe2NvbnN0IG89bmV3IFRIUkVFLk1lc2goZ2VvLG1hdChjKSk7by5wb3NpdGlvbi5zZXQoeCx5LHopO28uY2FzdFNoYWRvdz10cnVlO28ucmVjZWl2ZVNoYWRvdz10cnVlO3BhcmVudC5hZGQobyk7cmV0dXJuIG99bWVzaChib3goMTEwLDEsMTEwKSwweDY2N2Q0OCxzY2VuZSwwLC0uNTUsMCk7Y29uc3Qgb2JzdGFjbGVzPVtdO2ZvcihsZXQgaT0wO2k8MzU7aSsrKXtsZXQgeD1NYXRoLnJhbmRvbSgpKjg4LTQ0LHo9TWF0aC5yYW5kb20oKSo4OC00NDtpZihNYXRoLmh5cG90KHgseik8MTEpY29udGludWU7bGV0IHM9MS43K01hdGgucmFuZG9tKCkqMi42O21lc2goYm94KHMscyouNzUscyksaSUyPzB4Nzc3ZDdjOjB4OGE3NDVjLHNjZW5lLHgscyouMzYseik7b2JzdGFjbGVzLnB1c2goe3gseixyOnMqLjd9KX1mb3IobGV0IGk9MDtpPDE4O2krKyl7bGV0IHg9TWF0aC5yYW5kb20oKSo5Mi00Nix6PU1hdGgucmFuZG9tKCkqOTItNDY7aWYoTWF0aC5oeXBvdCh4LHopPDEzKWNvbnRpbnVlO21lc2gobmV3IFRIUkVFLkN5bGluZGVyR2VvbWV0cnkoLjE4LC4yNSwxLjUsNiksMHg1YTQwMjksc2NlbmUseCwuNyx6KTttZXNoKG5ldyBUSFJFRS5Db25lR2VvbWV0cnkoMS4xLDIuNCw3KSwweDI4NWIzNyxzY2VuZSx4LDIuMyx6KX1mdW5jdGlvbiB0YW5rKGNvbG9yKXtsZXQgcm9vdD1uZXcgVEhSRUUuR3JvdXAoKSx0dXJyZXQ9bmV3IFRIUkVFLkdyb3VwKCk7bWVzaChib3goMi4zNSwuNzUsMy4yNSksY29sb3Iscm9vdCwwLC43OCwwKTtbLTEuMjgsMS4yOF0uZm9yRWFjaCh4PT57bWVzaChib3goLjUyLC43OCwzLjU1KSwweDIwMjcyYyxyb290LHgsLjQzLDApO2ZvcihsZXQgaj0tMTtqPD0xO2orKyltZXNoKG5ldyBUSFJFRS5DeWxpbmRlckdlb21ldHJ5KC4yMiwuMjIsLjEyLDEwKS5yb3RhdGVaKE1hdGguUEkvMiksMHg2ODcwNzgscm9vdCx4KjEuMTIsLjQzLGoqLjkpfSk7bWVzaChuZXcgVEhSRUUuQ3lsaW5kZXJHZW9tZXRyeSguODMsLjk1LC42MiwxMiksY29sb3IsdHVycmV0KTttZXNoKG5ldyBUSFJFRS5DeWxpbmRlckdlb21ldHJ5KC4xNSwuMTksMi4yNSwxMCkucm90YXRlWChNYXRoLlBJLzIpLDB4MjAyYTMxLHR1cnJldCwwLC4wOCwxLjU1KTt0dXJyZXQucG9zaXRpb24ueT0xLjQyO3Jvb3QuYWRkKHR1cnJldCk7c2NlbmUuYWRkKHJvb3QpO3JldHVybntyb290LHR1cnJldH19bGV0IHBsYXllcj1udWxsLGVuZW1pZXM9W10sc2hvdHM9W10sc2NvcmU9MCxocD0xMDAsd2F2ZT0wLHJlbG9hZD0wLGFjdGl2ZT1mYWxzZSxwYXVzZWQ9ZmFsc2UsYmVzdD0wLHNvdW5kT249dHJ1ZSxmaXJlSGVsZD1mYWxzZSxqb3lWZWM9e3g6MCx5OjB9LG11bHQ9MTt0cnl7YmVzdD0rKGxvY2FsU3RvcmFnZS5nZXRJdGVtKCdkaHJ1dlRhbmtCZXN0Jyl8fDApfWNhdGNoKGUpe30kKCdiZXN0JykudGV4dENvbnRlbnQ9J+CqrOCrh+CquOCrjeCqnzogJytiZXN0O2Z1bmN0aW9uIGJlZXAoKXtpZighc291bmRPbilyZXR1cm47dHJ5e2xldCBjPW5ldyh3aW5kb3cuQXVkaW9Db250ZXh0fHx3aW5kb3cud2Via2l0QXVkaW9Db250ZXh0KSgpLG89Yy5jcmVhdGVPc2NpbGxhdG9yKCksZz1jLmNyZWF0ZUdhaW4oKTtvLmZyZXF1ZW5jeS52YWx1ZT0xNDA7Zy5nYWluLnZhbHVlPS4wMjU7by5jb25uZWN0KGcpLmNvbm5lY3QoYy5kZXN0aW5hdGlvbik7by5zdGFydCgpO28uc3RvcChjLmN1cnJlbnRUaW1lKy4wOCl9Y2F0Y2goZSl7fX1mdW5jdGlvbiBtb3ZlKHJvb3QsZGlzdCl7bGV0IHA9cm9vdC5wb3NpdGlvbjtwLngrPU1hdGguc2luKHJvb3Qucm90YXRpb24ueSkqZGlzdDtwLnorPU1hdGguY29zKHJvb3Qucm90YXRpb24ueSkqZGlzdDtmb3IobGV0IG8gb2Ygb2JzdGFjbGVzKXtsZXQgZHg9cC54LW8ueCxkej1wLnotby56LGQ9TWF0aC5oeXBvdChkeCxkeil8fC4wMTtpZihkPG8ucisxLjM1KXtwLng9by54K2R4L2QqKG8ucisxLjM1KTtwLno9by56K2R6L2QqKG8ucisxLjM1KX19cC54PVRIUkVFLk1hdGhVdGlscy5jbGFtcChwLngsLTUxLDUxKTtwLno9VEhSRUUuTWF0aFV0aWxzLmNsYW1wKHAueiwtNTEsNTEpfWZ1bmN0aW9uIHNob290KHQsYSxvd24pe2xldCBiPW1lc2gobmV3IFRIUkVFLlNwaGVyZUdlb21ldHJ5KC4yMyw4LDgpLG93bj8weGZmZGY1OToweGZmNTczZik7Yi5wb3NpdGlvbi5zZXQodC5yb290LnBvc2l0aW9uLngrTWF0aC5zaW4oYSkqMi44LDEuNSx0LnJvb3QucG9zaXRpb24ueitNYXRoLmNvcyhhKSoyLjgpO3Nob3RzLnB1c2goe21lc2g6YixhbmdsZTphLG93bixsaWZlOjJ9KTtiZWVwKCl9ZnVuY3Rpb24gc3Bhd24oKXt3YXZlKys7Zm9yKGxldCBpPTA7aTxNYXRoLm1pbigzK3dhdmUsOSk7aSsrKXtsZXQgYm9zcz13YXZlJTM9PT0wJiZpPT09MCx0PXRhbmsoYm9zcz8weDg3M2I5YjoweGE1M2QzMiksYT1NYXRoLnJhbmRvbSgpKk1hdGguUEkqMixkPTMwK01hdGg
