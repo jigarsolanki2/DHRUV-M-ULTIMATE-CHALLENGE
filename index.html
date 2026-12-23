@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Dhruv M Ultimate Challenge — a fun password-protected quiz game.">
+<title>Dhruv M — Ultimate Challenge</title>
+<style>
+:root{--bg:#080b18;--panel:#11182b;--panel2:#171f38;--line:#2b3760;--text:#f4f6ff;--muted:#aab4d2;--purple:#a78bfa;--blue:#60a5fa;--cyan:#67e8f9;--gold:#fbbf24;--green:#4ade80;--red:#fb7185}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Gujarati",sans-serif;background:radial-gradient(circle at 15% 10%,#242052 0,transparent 32%),radial-gradient(circle at 90% 80%,#102b50 0,transparent 30%),var(--bg);padding:20px}
+button,input{font:inherit}
+.wrap{width:min(760px,100%);margin:0 auto}
+header{text-align:center;padding:18px 0 12px}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 0 35px #7c3aed66;font-size:24px;font-weight:900;letter-spacing:-2px}
+h1{font-size:clamp(27px,6vw,42px);margin:13px 0 4px;letter-spacing:.5px}
+.sub{color:var(--muted);margin:0}
+.card{background:linear-gradient(145deg,#151d34ee,#0e1427f5);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,34px);box-shadow:0 20px 70px #0008;backdrop-filter:blur(12px);margin:16px 0}
+.notice{line-height:1.9;color:#e4e9ff}
+.notice strong{color:white}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:800}
+h2{margin:8px 0 14px;font-size:clamp(22px,5vw,30px)}
+.muted{color:var(--muted);line-height:1.7}
+.btn{border:0;border-radius:14px;padding:14px 20px;color:white;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#7c3aed,#2563eb);box-shadow:0 8px 24px #4f46e555;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.secondary{background:#202b49;border:1px solid #3b4b78;box-shadow:none}
+.btn.full{width:100%;margin-top:14px}
+input[type=password],input[type=text]{width:100%;padding:15px 16px;border:1px solid #3a4770;border-radius:13px;background:#080e20;color:white;outline:none;margin:10px 0}
+input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa22}
+.hidden{display:none!important}
+.notice-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:18px;color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:6px 11px;border:1px solid #44517a;border-radius:99px;color:#d8dcff;font-size:12px;margin:3px}
+.progress{height:9px;background:#202944;border-radius:99px;overflow:hidden;margin:16px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0%;transition:width .3s}
+.question{font-size:21px;font-weight:800;line-height:1.5;margin:18px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{border:1px solid #344267;border-radius:14px;padding:14px;background:#111a31;color:#eef2ff;text-align:left;cursor:pointer;min-height:58px}
+.option:hover{border-color:var(--purple);background:#202344}
+.option.selected{border-color:var(--cyan);background:#17314a;box-shadow:0 0 0 2px #67e8f922}
+.option:disabled{cursor:default;opacity:.8}
+.feedback{min-height:28px;margin-top:12px;font-weight:700}
+.scoreline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.bigscore{font-size:42px;font-weight:900;color:var(--gold)}
+.reward{border:1px solid #635329;background:#292313;border-radius:18px;padding:18px;text-align:center}
+.daygrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.day{border:1px solid var(--line);background:#111a30;border-radius:17px;padding:16px}
+.day h3{margin:0 0 6px}
+.photo-preview{width:100%;max-height:280px;object-fit:contain;border-radius:16px;background:#080e20;margin-top:12px}
+footer{text-align:center;color:#7783a5;font-size:12px;padding:20px}
+@media(max-width:520px){body{padding:12px}.options,.daygrid{grid-template-columns:1fr}.card{border-radius:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">DM</div>
+  <h1>DHRUV M</h1>
+  <p class="sub">THE ULTIMATE CHALLENGE</p>
+</header>
+
+<!-- PAGE 1: ONLY THE NOTICE IS SHOWN FIRST -->
+<section id="noticePage" class="card">
+  <div class="kicker">Important notice</div>
+  <h2>રમત શરૂ કરતાં પહેલાં આ સૂચના વાંચો</h2>
+  <div class="notice">
+    આ ગેમ ધ્રુવ M દ્વારા પૂછવામાં આવેલા પ્રશ્નોના આધારે બનાવવામાં આવી છે. હું નિર્દોષ છું.<br><br>
+    આ ગેમ મસ્તી અને મનોરંજન માટે બનાવવામાં આવી છે. તેમાં કોઈને દુઃખ પહોંચાડવાનો કે ખરાબ રીતે વાયરલ કરવાનો હેતુ નથી. કૃપા કરીને ગેમને મજાક તરીકે જ લો અને દરેક વ્યક્તિની લાગણીઓનું ધ્યાન રાખો.
+  </div>
+  <div class="notice-foot"><span><strong>Created:</strong> Jigar</span><span><strong>Sign:</strong> Dhruv M</span></div>
+  <button class="btn full" id="continueBtn">CONTINUE →</button>
+</section>
+
+<!-- PASSWORD IS NOT SHOWN UNTIL CONTINUE IS PRESSED -->
+<section id="passwordPage" class="card hidden">
+  <div class="kicker">Protected access</div>
+  <h2>Unlock the challenge</h2>
+  <p class="muted">આગળ વધવા માટે પાસવર્ડ દાખલ કરો.</p>
+  <form id="passwordForm">
+    <input id="passwordInput" type="password" placeholder="Enter password" autocomplete="off" required>
+    <button class="btn full" type="submit">UNLOCK GAME</button>
+  </form>
+  <p id="passwordFeedback" class="feedback" aria-live="polite"></p>
+</section>
+
+<section id="quizPage" class="card hidden">
+  <div class="scoreline"><span id="roundLabel">FIRST QUIZ</span><span id="scoreLabel">Points: 0</span></div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="pill" id="questionCounter">Question 1 / 5</div>
+  <div class="question" id="questionText"></div>
+  <div class="options" id="optionsBox"></div>
+  <p id="quizFeedback" class="feedback" aria-live="polite"></p>
+  <button class="btn full" id="submitAnswer" disabled>SUBMIT ANSWER</button>
+</section>
+
+<section id="roundCompletePage" class="card hidden">
+  <div class="kicker">Level completed</div>
+  <h2 id="roundCompleteTitle">Round completed!</h2>
+  <div class="reward"><div class="bigscore" id="roundPoints">0 XP</div><div id="roundMessage">સરસ કામ!</div></div>
+  <button class="btn full" id="nextRoundBtn">CONTINUE →</button>
+</section>
+
+<section id="challengePage" class="card hidden">
+  <div class="kicker">Two-day special</div>
+  <h2>2-DAY VIP CHALLENGE</h2>
+  <p class="muted">બે દિવસના મિની ચેલેન્જ પૂર્ણ કરો અને વધારાના પોઇન્ટ્સ મેળવો.</p>
+  <div class="daygrid">
+    <div class="day">
+      <h3>DAY 01</h3><p class="muted">પ્રથમ દિવસનું મિશન</p>
+      <p>ઝડપી વિચાર: 10 + 15 કેટલા થાય?</p>
+      <input id="day1Answer" type="text" placeholder="તમારો જવાબ">
+      <button class="btn full" id="day1Btn">COMPLETE DAY 1</button>
+      <p class="muted" id="day1Status"></p>
+    </div>
+    <div class="day">
+      <h3>DAY 02</h3><p class="muted">બીજા દિવસનું મિશન</p>
+      <p>ઝડપી વિચાર: 9 × 5 કેટલા થાય?</p>
+      <input id="day2Answer" type="text" placeholder="તમારો જવાબ" disabled>
+      <button class="btn full" id="day2Btn" disabled>COMPLETE DAY 2</button>
+      <p class="muted" id="day2Status">Day 1 પૂર્ણ થયા પછી 24 કલાકે ખુલશે.</p>
+    </div>
+  </div>
+  <p class="scoreline"><span>Quiz points: <strong id="quizTotal">0</strong></span><span>Challenge points: <strong id="challengeTotal">0</strong></span></p>
+  <p class="muted">નોંધ: બે દિવસનો સમય આ બ્રાઉઝરમાં સાચવવામાં આવે છે. બ્રાઉઝરનો ડેટા કાઢવાથી પ્રગતિ રીસેટ થઈ શકે છે.</p>
+  <button class="btn full" id="toPhotoBtn" disabled>UNLOCK PHOTO PAGE</button>
+</section>
+
+<section id="photoPage" class="card hidden">
+  <div class="kicker">Next unlock</div>
+  <h2>NOW IT'S TIME FOR DHRUV'S PHOTO!</h2>
+  <p class="muted">ધ્રુવનો ફોટો પસંદ કરો. ફોટો આ બ્રાઉઝરમાં જ preview થશે.</p>
+  <input type="file" id="photoInput" accept="image/*">
+  <img id="photoPreview" class="photo-preview hidden" alt="Selected photo preview">
+  <button class="btn full" id="photoContinueBtn" disabled>UNLOCK NEXT GAME</button>
+</section>
+
+<section id="nextGamePage" class="card hidden">
+  <div class="kicker">Secret level unlocked</div>
+  <h2>🎉 NEXT GAME UNLOCKED!</h2>
+  <p class="muted">તમે બધા Quiz Levels અને બે દિવસનો Challenge પૂર્ણ કર્યો.</p>
+  <div class="reward">
+    <div class="bigscore" id="finalScore">0 XP</div>
+    <strong>ULTIMATE CHALLENGER</strong>
+    <p class="muted">આગળની ગેમ ટૂંક સમયમાં અહીં ઉમેરવામાં આવશે.</p>
+  </div>
+  <button class="btn secondary full" id="restartBtn">RESTART GAME</button>
+</section>
+
+<footer>Created: Jigar · Sign: Dhruv M · Made for fun</footer>
+</div>
+
+<script>
+/*
+  IMPORTANT:
+  This is a standalone GitHub Pages demo. The password and answer key
+  are inside this browser-side file, so a technical visitor can inspect
+  the source. For genuinely private answers/passwords, use a server.
+*/
+const GAME_PASSWORD = "@1234123";
+const POINTS_PER_QUESTION = 100; // Round 1: 100 XP each; Round 2: 150 XP each.
+
+const rounds = [
+ {name:"FIRST QUIZ", questions:[
+  {q:"મારું નામ શું છે?", options:["એસ્ટ્રોનોયડ","ચાંદ","ગોળીઓ","મૂકો"], answer:2},
+  {q:"મારા પાપા કોણ છે?", options:["મુકેશ અંબાણી","મીની મુકેશ","મૂકો","મુકેશભાઈ રૂખડા"], answer:3},
+  {q:"મારું કામ શું છે?", options:["અમને ખુશ રાખવા","રોસ્ટેડ","ગામની ઘાણી કાઢવી","કે ગામનો લેવો"], answer:1},
+  {q:"હું ધ્રુવ છું પણ કોનો?", options:["ગામનો","દોસ્તો","પાપાનો","મમ્મીનો"], answer:0},
+  {q:"સૌથી વધારે પૈસાનો પાવર કોણ કરે?", options:["મુકેશભાઈ રૂખડા","ધ્રુવ M","નવા પાપા","ઉર્વિત"], answer:1}
+ ]},
+ {name:"SECOND QUIZ", questions:[
+  {q:"ધ્રુવ સારો છે — કઈ બાબતમાં?", options:["પૈસા બાબતે","ખવડાવવા બાબતે","રહેવા બાબતે","મજાક બાબતે"], answer:2},
+  {q:"ધ્રુવનું રોસ્ટેડ લેવલ કેટલું છે?", options:["Low","High","Full Up","Pro High"], answer:3},
+  {q:"મુસીબતમાં સૌથી વધારે સાથ કોણ આપે?", options:["ધ્રુવ M","ધ્રુવ V","Urvit","અન્ય"], answer:0},
+  {q:"ધ્રુવ દોસ્ત સારો છે?", options:["ક્યારેક","રોજ","દિવસે દિવસે","અમુક સમયે"], answer:3},
+  {q:"ધ્રુવનો મસ્તીભર્યો અંદાજ કેવો છે?", options:["મસ્તીખોર","શાંત","હસમુખો","સમજદાર"], answer:0}
+ ]}
+];
+
+const pages=["noticePage","passwordPage","quizPage","roundCompletePage","challengePage","photoPage","nextGamePage"];
+function showPage(id){pages.forEach(p=>document.getElementById(p).classList.toggle("hidden",p!==id));window.scrollTo({top:0,behavior:"smooth"});}
+let roundIndex=0, questionIndex=0, selected=-1, quizPoints=0, challengePoints=0, roundPoints=[0,0];
+const $=id=>document.getElementById(id);
+
+$("continueBtn").addEventListener("click",()=>showPage("passwordPage"));
+$("passwordForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if($("passwordInput").value===GAME_PASSWORD){$("passwordFeedback").textContent="Access granted!";startQuiz();}
+ else{$("passwordFeedback").textContent="પાસવર્ડ ખોટો છે. ફરી પ્રયત્ન કરો.";$("passwordFeedback").style.color="var(--red)";}
+});
+function startQuiz(){roundIndex=0;questionIndex=0;selected=-1;renderQuestion();showPage("quizPage");}
+function renderQuestion(){
+ const round=rounds[roundIndex],item=round.questions[questionIndex];
+ $("roundLabel").textContent=round.name;
+ $("scoreLabel").textContent="Points: "+quizPoints;
+ $("questionCounter").textContent=`Question ${questionIndex+1} / ${round.questions.length}`;
+ $("progressBar").style.width=((questionIndex/round.questions.length)*100)+"%";
+ $("questionText").textContent=item.q;
+ $("optionsBox").innerHTML="";
+ $("quizFeedback").textContent="";
+ selected=-1;$("submitAnswer").disabled=true;
+ item.options.forEach((opt,i)=>{
+  const b=document.createElement("button");b.className="option";b.type="button";b.textContent=String.fromCharCode(65+i)+". "+opt;
+  b.addEventListener("click",()=>{selected=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("submitAnswer").disabled=false;});
+  $("optionsBox").appendChild(b);
+ });
+}
+$("submitAnswer").addEventListener("click",()=>{
+ const item=rounds[roundIndex].questions[questionIndex];
+ if(selected===item.answer){
+  const earned=roundIndex===0?100:150; quizPoints+=earned; roundPoints[roundIndex]+=earned;
+  $("quizFeedback").style.color="var(--green)";
+  $("quizFeedback").textContent="સાચો જવાબ! +"+earned+" points";
+  $("submitAnswer").disabled=true;
+  document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+  setTimeout(()=>{
+   questionIndex++;
+   if(questionIndex<rounds[roundIndex].questions.length){renderQuestion();}
+   else{finishRound();}
+  },650);
+ }else{
+  $("quizFeedback").style.color="var(--red)";
+  $("quizFeedback").textContent="ખોટો જવાબ. ફરીથી પ્રયત્ન કરો.";
+  $("submitAnswer").disabled=true;
+  document.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
+  selected=-1;
+  setTimeout(()=>{$("quizFeedback").textContent="";$("submitAnswer").disabled=true;},850);
+ }
+});
+function finishRound(){
+ $("progressBar").style.width="100%";
+ $("roundCompleteTitle").textContent=rounds[roundIndex].name+" COMPLETED!";
+ $("roundPoints").textContent=roundPoints[roundIndex]+" XP";
+ $("roundMessage").textContent="તમારા કુલ Quiz Points: "+quizPoints;
+ $("nextRoundBtn").textContent=roundIndex===0?"START SECOND QUIZ →":"START 2-DAY CHALLENGE →";
+ showPage("roundCompletePage");
+}
+$("nextRoundBtn").addEventListener("click",()=>{
+ if(roundIndex===0){roundIndex=1;questionIndex=0;renderQuestion();showPage("quizPage");}
+ else{updateChallengeUI();showPage("challengePage");}
+});
+
+// Two-day progress is stored locally in this browser.
+const DAY1_KEY="dhruv_day1_time_v1",DAY2_KEY="dhruv_day2_done_v1";
+function updateChallengeUI(){
+ $("quizTotal").textContent=quizPoints;
+ $("challengeTotal").textContent=challengePoints;
+ const day1=localStorage.getItem(DAY1_KEY);
+ const day2=localStorage.getItem(DAY2_KEY)==="yes";
+ if(day1){$("day1Status").textContent="Completed: +200 points";$("day1Btn").disabled=true;}
+ const day2Ready=day1 && Date.now()-Number(day1)>=24*60*60*1000;
+ $("day2Answer").disabled=!day2Ready||day2;
+ $("day2Btn").disabled=!day2Ready||day2;
+ if(day2Ready&&!day2)$("day2Status").textContent="Day 2 is unlocked!";
+ if(day2){$("day2Status").textContent="Completed: +300 points";}
+ if(day1&&!day2&&!day2Ready){
+  const hours=Math.ceil((24*60*60*1000-(Date.now()-Number(day1)))/3600000);
+  $("day2Status").textContent=`Day 2 લગભગ ${hours} કલાક પછી ખુલશે.`;
+ }
+ $("toPhotoBtn").disabled=!(day1&&day2);
+}
+$("day1Btn").addEventListener("click",()=>{
+ if($("day1Answer").value.trim()==="25"){
+  localStorage.setItem(DAY1_KEY,String(Date.now()));challengePoints+=200;
+  $("day1Status").textContent="સાચું! Day 1 completed. +200 points";
+  updateChallengeUI();
+ }else $("day1Status").textContent="જવાબ ફરી તપાસો.";
+});
+$("day2Btn").addEventListener("click",()=>{
+ if($("day2Answer").value.trim()==="45"){
+  localStorage.setItem(DAY2_KEY,"yes");challengePoints+=300;
+  $("day2Status").textContent="સાચું! Day 2 completed. +300 points";
+  updateChallengeUI();
+ }else $("day2Status").textContent="જવાબ ફરી તપાસો.";
+});
+$("toPhotoBtn").addEventListener("click",()=>showPage("photoPage"));
+$("photoInput").addEventListener("change",()=>{
+ const file=$("photoInput").files[0];
+ if(!file){$("photoPreview").classList.add("hidden");$("photoContinueBtn").disabled=true;return;}
+ if(!file.type.startsWith("image/"))return;
+ const reader=new FileReader();
+ reader.onload=()=>{$("photoPreview").src=reader.result;$("photoPreview").classList.remove("hidden");$("photoContinueBtn").disabled=false;};
+ reader.readAsDataURL(file);
+});
+$("photoContinueBtn").addEventListener("click",()=>{
+ $("finalScore").textContent=(quizPoints+challengePoints)+" XP";
+ showPage("nextGamePage");
+});
+$("restartBtn").addEventListener("click",()=>{
+ localStorage.removeItem(DAY1_KEY);localStorage.removeItem(DAY2_KEY);
+ quizPoints=0;challengePoints=0;roundPoints=[0,0];roundIndex=0;questionIndex=0;
+ $("passwordInput").value="";$("day1Answer").value="";$("day2Answer").value="";
+ $("day1Btn").disabled=false;$("day2Btn").disabled=true;
+ showPage("noticePage");
+});
+</script>
+</body>
+</html>
